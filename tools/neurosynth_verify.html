@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NeuroSynth WebMIDI Bring-Up Monitor</title>
+<style>
+  body { font: 13px/1.4 ui-monospace, SFMono-Regular, monospace; background: #f4f3ef; color: #141413; margin: 16px; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  button, select { font: inherit; padding: 4px 10px; border: 1px solid #141413; background: #fff; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 6px; margin: 8px 0 14px; }
+  .card { border: 1px solid #bbb; background: #fff; padding: 6px 8px; }
+  .card.on { background: #ea580c; color: #fff; border-color: #ea580c; }
+  .card.seen { border-color: #15803d; box-shadow: inset 3px 0 0 #15803d; }
+  .meter { height: 6px; background: #e5e4df; margin-top: 4px; }
+  .meter > div { height: 100%; background: #141413; width: 0%; }
+  #log { background: #141413; color: #e5e4df; padding: 8px; height: 140px; overflow: auto; white-space: pre; }
+</style>
+</head>
+<body>
+<h1>NeuroSynth USB-MIDI Bring-Up Monitor</h1>
+<div class="bar">
+  <button id="connect">Connect WebMIDI</button>
+  <select id="portSelect"><option value="">All MIDI Inputs</option></select>
+  <span id="status">Idle — serve via http://localhost (python -m http.server 8000)</span>
+</div>
+
+<div><strong>12 Touch Keys (Notes 60–71)</strong></div>
+<div id="touchGrid" class="grid"></div>
+
+<div><strong>4 Choc V1 Switches (Notes 36–39)</strong></div>
+<div id="chocGrid" class="grid"></div>
+
+<div><strong>Analog &amp; Encoder CCs</strong></div>
+<div id="ccGrid" class="grid"></div>
+
+<div><strong>Raw MIDI Log (latest 25)</strong></div>
+<div id="log"></div>
+
+<script>
+const MAP = {
+  touchNotes: [60,61,62,63,64,65,66,67,68,69,70,71],
+  chocNotes:  [36,37,38,39],
+  ccs: [
+    { cc: 1,  label: "Mod / Fader 1" },
+    { cc: 11, label: "Expression / Bio 1" },
+    { cc: 64, label: "Sustain" },
+    { cc: 71, label: "Encoder / Res" },
+    { cc: 74, label: "Cutoff / Fader 2" },
+    { cc: 20, label: "Bio CC 1" },
+    { cc: 21, label: "Bio CC 2" }
+  ]
+};
+
+const noteEls = new Map(), ccEls = new Map(), ccStats = new Map();
+const logLines = [];
+
+function mkCard(parent, title, hasMeter = false) {
+  const el = document.createElement("div");
+  el.className = "card";
+  el.innerHTML = `<div>${title}</div><div class="val">—</div>` + (hasMeter ? `<div class="meter"><div></div></div>` : "");
+  parent.appendChild(el);
+  return el;
+}
+
+MAP.touchNotes.forEach((n, i) => noteEls.set(n, mkCard(document.getElementById("touchGrid"), `T${i+1} (#${n})`)));
+MAP.chocNotes.forEach((n, i)  => noteEls.set(n, mkCard(document.getElementById("chocGrid"), `K${i+1} (#${n})`)));
+MAP.ccs.forEach(({cc, label}) => {
+  ccEls.set(cc, mkCard(document.getElementById("ccGrid"), `${label} (CC${cc})`, true));
+  ccStats.set(cc, { min: 127, max: 0, last: null });
+});
+
+function appendLog(msg) {
+  logLines.unshift(`${new Date().toISOString().slice(11,23)}  ${msg}`);
+  if (logLines.length > 25) logLines.pop();
+  document.getElementById("log").textContent = logLines.join("\n");
+}
+
+function handleMIDI(ev) {
+  const [st, d1, d2 = 0] = ev.data;
+  const type = st & 0xF0, ch = (st & 0x0F) + 1;
+  if (type === 0x90 || type === 0x80) {
+    const isOn = type === 0x90 && d2 > 0;
+    const el = noteEls.get(d1);
+    if (el) {
+      el.classList.add("seen");
+      el.classList.toggle("on", isOn);
+      el.querySelector(".val").textContent = isOn ? `ON v=${d2}` : "OFF";
+    }
+    appendLog(`CH${ch} ${isOn ? "NOTE_ON " : "NOTE_OFF"} n=${d1} v=${d2}`);
+  } else if (type === 0xB0) {
+    const el = ccEls.get(d1);
+    if (el) {
+      const s = ccStats.get(d1);
+      s.min = Math.min(s.min, d2); s.max = Math.max(s.max, d2);
+      const dir = s.last === null ? "" : (d2 > s.last ? "▲" : d2 < s.last ? "▼" : "•");
+      s.last = d2;
+      el.classList.add("seen");
+      el.querySelector(".val").textContent = `${d2} ${dir} [${s.min}..${s.max}]`;
+      el.querySelector(".meter > div").style.width = `${(d2 / 127) * 100}%`;
+    }
+    appendLog(`CH${ch} CC       #${d1}=${d2}`);
+  } else {
+    appendLog(`CH${ch} RAW      0x${st.toString(16)} ${d1} ${d2}`);
+  }
+}
+
+let midiAccess = null;
+function bindPorts() {
+  const sel = document.getElementById("portSelect");
+  const chosen = sel.value;
+  sel.innerHTML = `<option value="">All MIDI Inputs</option>`;
+  for (const input of midiAccess.inputs.values()) {
+    const opt = document.createElement("option");
+    opt.value = input.id; opt.textContent = `${input.name} (${input.state})`;
+    if (input.id === chosen) opt.selected = true;
+    sel.appendChild(opt);
+    input.onmidimessage = (!chosen || input.id === chosen) ? handleMIDI : null;
+  }
+  document.getElementById("status").textContent = `Connected (${midiAccess.inputs.size} input port(s))`;
+}
+
+document.getElementById("portSelect").onchange = bindPorts;
+document.getElementById("connect").onclick = async () => {
+  try {
+    midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+    midiAccess.onstatechange = bindPorts;
+    bindPorts();
+  } catch (err) {
+    document.getElementById("status").textContent = `WebMIDI error: ${err.message}`;
+  }
+};
+</script>
+</body>
+</html>

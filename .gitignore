@@ -1,0 +1,58 @@
+# ==============================================================================
+# KiCad 10 (Locks, Local State, Auto-Backups & Local History)
+# ==============================================================================
+~*.lck
+*.lck
+*.kicad_prl
+.history/
+_restore_backup_*/
+*-backups/
+*-bak/
+*.bak
+*.bck
+*.000
+_autosave-*
+fp-info-cache
+*-cache.lib
+*-rescue.lib
+*-rescue.dcm
+*-rescue.kicad_sym
+*.net
+*.xml
+*.erc
+*.drc
+*.rpt
+*-drl_map.ps
+*.pos
+fabrication-toolkit-options.json
+
+# ==============================================================================
+# CircuitPython / Microcontroller Deployment
+# ==============================================================================
+settings.toml
+secrets.py
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.mpy
+.venv/
+venv/
+System Volume Information/
+.fseventsd
+.Trashes
+.metadata_never_index
+._*
+boot_out.txt
+
+# ==============================================================================
+# OS & Editor Artifacts
+# ==============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.swp
+*~
+.vscode/
+.idea/

@@ -1,0 +1,15 @@
+Designator,Footprint,Quantity,Value,LCSC Part #,JLCPCB_Assembly
+"D1, D2, D3, D4",LED_SK6812MINI-E_3.2x2.8mm_P1.5mm_ReverseMount,4,SK6812MINI-E,C5149201,DNP (Hand-Solder - avoids Standard-Only MSL5a fee)
+J1,Capacitive Keys,1,12-Key Chromatic Touch Array,,DNP (Hand-Solder)
+J2,PinHeader_1x04_P2.54mm_Vertical,1,BIO_HDR (1x4 2.54mm Header),,DNP (Hand-Solder)
+"RV1, RV2",Potentiometer_Bourns_PTA1543_Single_Slide,2,10k Slide Potentiometer,C259020,DNP (Hand-Solder)
+"SW1, SW2, SW3, SW4",Kailh Choc Low-Profile Switches,4,Kailh Choc V1 Red (Linear 50gf),C400229,DNP (Hand-Solder)
+SW5,RotaryEncoder_Bourns_PEC11R_Vertical,1,Bourns PEC11R-4220F-S0024 (24P/24D),C143797,DNP (Hand-Solder)
+U1,Waveshare ESP32-S3-Zero_CapillaryPTH,1,Waveshare ESP32-S3-ZERO (ESP32-S3FH4R2 4MB Flash 2MB PSRAM),,DNP (Hand-Solder)
+"D5, D6",SOT-23,2,BAV199 Dual Low-Leakage Clamp Diode (<5 nA),C40919,Economic SMT
+"R_puA1, R_puB1",R_0603_1608Metric,2,10.0 kΩ 1% (UART0 Bootloader Pullup),C25804,Economic SMT (Basic)
+"R_isoA1, R_isoB1",R_0603_1608Metric,2,470 Ω 1% (CMOS Output Current Limit),C23179,Economic SMT (Basic)
+"R_isoA2, R_isoB2",R_0603_1608Metric,2,150 Ω 1% (Wiper Arc Suppression),C22808,Economic SMT (Basic)
+"C_debA1, C_debB1",C_0603_1608Metric,2,10 nF 50V X7R (Quadrature Debounce),C57112,Economic SMT (Basic)
+"R_f1, R_f2",R_0603_1608Metric,2,10.0 kΩ 1% (15.92 Hz sEMG Anti-Aliasing Filter),C25804,Economic SMT (Basic)
+"C_f1, C_f2",C_0603_1608Metric,2,1 µF 16V X7R (15.92 Hz sEMG Anti-Aliasing Filter),C15849,Economic SMT (Basic)
