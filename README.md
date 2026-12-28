@@ -1,6 +1,6 @@
 # WaveShare (NeuroSynth)
 
-I didn't want to make two separate PCBs, so I just put both my Hackclub USB-MIDI synth and my 2-channel muscle signal (sEMG) prosthetic board on one Waveshare ESP32-S3-Zero. It's way simpler and keeps the cost down.
+I didn't want to make two separate PCBs, so I just put both my Hackclub USB-MIDI and my 2-channel muscle signal (sEMG) prosthetic board on one Waveshare ESP32-S3-Zero. It's way simpler and keeps the cost down.
 
 ![NeuroSynth PCB 3D Render](docs/pcb_3d_render.png)
 
