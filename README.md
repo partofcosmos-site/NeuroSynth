@@ -1,37 +1,34 @@
 # WaveShare (NeuroSynth)
 
-USB-MIDI synth and 2-channel sEMG controller built on a Waveshare ESP32-S3-Zero running CircuitPython.
+I didn't want to make two separate PCBs, so I just put both my Hackclub USB-MIDI synth and my 2-channel muscle signal (sEMG) prosthetic board on one Waveshare ESP32-S3-Zero. It's way simpler and keeps the cost down.
 
 ![NeuroSynth PCB 3D Render](docs/pcb_3d_render.png)
 
-## Hardware
+If you plug it into a PC over USB, it works as a 12-key touch piano from C4 to B4, with two slide faders, four mechanical switches, and a rotary knob. If you hit the mode switch, it reads muscle signals from the 4-pin `BIO_HDR` header instead. At first the analog signal was drifting when the board got warm, so I changed to BAV199 diodes with a basic RC filter and it stopped drifting.
 
-- **MCU:** Waveshare ESP32-S3-Zero (ESP32-S3FH4R2, 4 MB Flash, 2 MB PSRAM)
-- **Touch Keyboard:** 12 capacitive keys on `IO1`?`IO12` (`TOUCH1`?`TOUCH12`, C4?B4)
-- **sEMG Front-End (`J2 BIO_HDR`):**
-  - `IO13`: agonist flexor input
-  - `IO14`: antagonist / grip FSR input
-  - Input conditioning: 15.92 Hz RC anti-aliasing filter (10 k? + 1 ?F X7R) with BAV199 low-leakage clamp diodes (<5 nA)
-- **Controls:**
-  - Two Bourns PTA1543 10 k? slide potentiometers (`IO15` CC1 Modulation, `IO16` CC74 Filter Cutoff)
-  - Four Kailh Choc V1 Red switches (`IO17` Octave Down, `IO18` Octave Up / Bio-Tare, `IO38` Sustain / Grip Lock, `IO39` MIDI / Neuro mode)
-  - Bourns PEC11R rotary encoder with RC debounce (10 nF + 470 ? / 150 ?)
-  - Four reverse-mount SK6812MINI-E RGB status LEDs
+## Components of the board
 
-## Repository Layout
+| Component | Qty | Role |
+| --- | --- | --- |
+| Waveshare ESP32-S3-Zero | 1 | Main MCU running CircuitPython |
+| 12-Key Touch Strip | 1 | C4 to B4 keys (`IO1` to `IO12`) |
+| Kailh Choc V1 Red Switches | 4 | Octave up/down, sustain, mode, bio-tare |
+| Bourns 10k Slide Pots | 2 | MIDI modulation and cutoff |
+| Bourns PEC11R Rotary Encoder | 1 | Rotary knob |
+| SK6812MINI-E RGB LEDs | 4 | Status LEDs (hand-soldered to save cost) |
+| `BIO_HDR` 1x4 Header + BAV199 | 1 | Flexor and grip input (`IO13`, `IO14`) |
 
-- `NeuroSynth.kicad_sch`, `NeuroSynth.kicad_pcb`, `NeuroSynth.kicad_pro`, `NeuroSynth.step` ? KiCad 10 schematic (0 ERC errors/warnings), PCB layout, and 3D STEP model
-- `production/bom.csv` ? JLCPCB Economic SMT BOM (0603 passives and BAV199 assembled; LEDs, switches, faders, encoder, and MCU marked DNP for hand soldering)
-- `docs/fabrication_guide.pdf` ? assembly and soldering notes
-- `boot.py`, `code.py` ? CircuitPython 9.x/10.x USB-MIDI and sEMG firmware
-- `tools/neurosynth_verify.html` ? WebMIDI test page for keys, faders, switches, and sEMG triggers
+The JLCPCB BOM is in `production/bom.csv`. I kept only the tiny SMD parts for assembly and left everything else for hand soldering so it doesn't cost too much.
 
-## Setup
+## How to run it
 
-1. Flash CircuitPython 9.x or 10.x onto the Waveshare ESP32-S3-Zero.
-2. Copy `boot.py` and `code.py` to `CIRCUITPY` and install `adafruit_midi` and `neopixel` in `CIRCUITPY/lib/`.
-3. Connect over USB and open `tools/neurosynth_verify.html` in a WebMIDI-capable browser.
+Flash CircuitPython 9.x or 10.x on the ESP32-S3-Zero, put `boot.py` and `code.py` on `CIRCUITPY`, and put `adafruit_midi` and `neopixel` in `CIRCUITPY/lib/`. Then plug it in and open the [WebMIDI tester](https://partofcosmos-site.github.io/NeuroSynth/tools/neurosynth_verify.html) to check all the keys, sliders, switches, and sensor inputs. That's it.
 
-## License
+## Files
 
-MIT (`LICENSE`)
+- `NeuroSynth.kicad_sch`, `NeuroSynth.kicad_pcb`, `NeuroSynth.step` (KiCad schematic, PCB, 3D model)
+- `boot.py`, `code.py` (CircuitPython firmware)
+- `docs/fabrication_guide.pdf` (soldering and build notes)
+- `tools/neurosynth_verify.html` (browser WebMIDI tester)
+
+MIT License (`LICENSE`).
