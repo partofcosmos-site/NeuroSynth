@@ -7,6 +7,11 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "MindMove NeuroSynth Biosignal & MIDI Controller")
+		(date "2026-12-28")
+		(rev "2.0")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
@@ -410,7 +415,7 @@
 		(descr "Cherry MX keyswitch, 1.00u, PCB mount, http://cherryamericas.com/wp-content/uploads/2014/12/mx_cat.pdf")
 		(tags "Cherry MX keyswitch 1.00u PCB")
 		(property "Reference" "SW2"
-			(at -2.54 -2.794 0)
+			(at -6.5 10.6 0)
 			(layer "F.SilkS")
 			(uuid "09596732-acd1-490b-a78c-09f0aa2fcab5")
 			(effects
@@ -1802,7 +1807,7 @@
 		(descr "Cherry MX keyswitch, 1.00u, PCB mount, http://cherryamericas.com/wp-content/uploads/2014/12/mx_cat.pdf")
 		(tags "Cherry MX keyswitch 1.00u PCB")
 		(property "Reference" "SW1"
-			(at -2.54 -2.794 0)
+			(at -6.5 10.6 0)
 			(layer "F.SilkS")
 			(uuid "d127e9a9-4b6f-49f3-b111-310ea3368c13")
 			(effects
@@ -2104,7 +2109,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT54S"
+		(property "Value" "BAV199"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(uuid "23c34e8a-42c0-4966-86e7-ee940b2d3568")
@@ -2115,7 +2120,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+		(property "Datasheet" "https://www.nexperia.com/documents/data_sheet/BAV199.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3364,7 +3369,7 @@
 		(descr "Cherry MX keyswitch, 1.00u, PCB mount, http://cherryamericas.com/wp-content/uploads/2014/12/mx_cat.pdf")
 		(tags "Cherry MX keyswitch 1.00u PCB")
 		(property "Reference" "SW3"
-			(at -2.54 -2.794 0)
+			(at -6.5 10.6 0)
 			(layer "F.SilkS")
 			(uuid "dc2d0f51-bd0c-484b-b363-036de69d28fe")
 			(effects
@@ -4582,7 +4587,7 @@
 				)
 			)
 		)
-		(property "Value" "BAT54S"
+		(property "Value" "BAV199"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(uuid "10ac4146-b7d0-4969-9d3c-8ee3f2123f9a")
@@ -4593,7 +4598,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+		(property "Datasheet" "https://www.nexperia.com/documents/data_sheet/BAV199.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4954,7 +4959,7 @@
 		(descr "Cherry MX keyswitch, 1.00u, PCB mount, http://cherryamericas.com/wp-content/uploads/2014/12/mx_cat.pdf")
 		(tags "Cherry MX keyswitch 1.00u PCB")
 		(property "Reference" "SW4"
-			(at -2.54 -2.794 0)
+			(at -6.5 10.6 0)
 			(layer "F.SilkS")
 			(uuid "7f98d759-ecb7-4a99-8511-adc258b70e1c")
 			(effects
